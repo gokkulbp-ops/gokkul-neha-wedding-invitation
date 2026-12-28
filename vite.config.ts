@@ -3,6 +3,9 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  base: '/gokkul-neha-wedding-invitation/',
+  base:
+    process.env.GITHUB_ACTIONS === 'true'
+      ? '/gokkul-neha-wedding-invitation/'
+      : '/',
   plugins: [react(), tailwindcss()],
 });
